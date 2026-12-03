@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- The `start-tracking` skill gives rent and utilities as an example, not spending on children: the mainland privacy policy does not take personal information of children under 14, and Kimi lists the plugin in mainland China.
+
 ## 0.4.0
 
 - The publisher is 北京维塔流动科技有限公司, the company that publishes SaveSlot on services in mainland China, in the manifest, the listing, the README and the license.
