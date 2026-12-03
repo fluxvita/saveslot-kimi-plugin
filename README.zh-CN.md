@@ -2,14 +2,41 @@
 
 [English](README.md)
 
-把 Kimi 接到 [SaveSlot](https://saveslot.ai)：用户长期记录的开销、运动、预算、进度以及其他自己在追踪的东西，所有 Agent 共用一份，每个值都带来源和历史。在 Kimi、Claude、ChatGPT、Codex 或其他已连接的 Agent 里记下的内容，下一个 Agent 都能据此回答。
+SaveSlot for Kimi 把 Kimi 接到用户的 [SaveSlot](https://saveslot.ai)：长期记录的开销、预算、运动、身体数据、饮食、睡眠、任务以及其他自己在追踪的东西。用户连接的所有 AI Agent（Kimi、Claude、ChatGPT、Codex 等）读写同一份，每个值都带来源和历史。
+
+用它查自己的数字和进度、基于自己的数据做回顾和计划、记下做过的事、开始记录新的东西，全部用平常的话说就行。
+
+这是 Fluxvita Corporation（SaveSlot 的运营方）做的社区插件，不是月之暗面（Moonshot AI）官方出品，也未经其背书。
+
+## 能做什么
+
+- 查自己的记录：「这个月吃饭花了多少钱？」「我上次跑步是什么时候？」
+- 基于记录做回顾或计划：对照预算的月度开销回顾，根据上个月训练排下周计划。
+- 说一句发生了什么，就能记录、更正或撤销记录。
+- 开始记录新东西：Kimi 起草表和字段，你同意后再创建。
+
+## 示例提问
+
+- 「这个月在外面吃饭花了多少？和上个月比呢？」
+- 「今天深蹲 5×5，80 公斤。」
+- 「给我做一下这周的训练回顾。」
+- 「我想开始记血压。」
+- 「昨天午饭记的 38 不对，是 42。」
+
+## 插件包含什么
 
 插件使用 Kimi 自己的格式（`kimi.plugin.json`），Kimi Work、Kimi Code 和 Kimi 网页版通用。它添加：
 
 - SaveSlot MCP 服务器（`https://api.saveslot.ai/mcp`），用 OAuth 登录，不用复制 API Key；
-- `saveslot` 技能，告诉 Kimi 什么时候适合用 SaveSlot、什么时候读、什么时候先问再记。
+- 三个技能：
+  - `saveslot`：什么时候适合用 SaveSlot、Kimi 怎么读和记、怎么连接；
+  - `start-tracking`：经你同意，建立一类新记录；
+  - `progress-review`：基于你的记录做回顾、总结或计划，只读不写。
 
-这是 FluxVita（SaveSlot 的运营方）做的社区插件，不是月之暗面（Moonshot AI）官方出品，也未经其背书。
+## 需要什么
+
+- 一个 SaveSlot 账号，免费，第一次登录时可以直接注册。
+- Kimi Work（桌面版）或 Kimi Code。
 
 ## 安装
 
@@ -26,16 +53,28 @@
 
 ## 连接你的 SaveSlot
 
-Kimi 第一次调用 SaveSlot 工具时会请你授权：桌面版会打开浏览器，网页版会显示 **Open authorization page** 按钮。登录 SaveSlot（没有账号可免费注册），选择允许 Kimi 做什么。然后试试「这个月吃饭花了多少钱？」。
+Kimi 第一次调用 SaveSlot 工具时会请你授权：桌面版会打开浏览器，网页版会显示 **Open authorization page** 按钮。登录 SaveSlot（没有账号可免费注册），选择允许 Kimi 做什么。然后问「我的 SaveSlot 里有什么？」，新账号可以说「我想开始记录跑步」。
 
 在 https://app.saveslot.ai 的 Agents 页面可以查看和撤销这个连接。
 
-## Kimi 会怎么用
+## Kimi 怎么用你的记录
 
 - **读**：你问自己的数字、进度或过去，或者要基于这些数据做计划、总结时，读取你的记录。
-- **记**：你让它记录或更正时照做。你顺口提到一条属于已有表的新数据时，它不先问，直接记下，并用一句话告诉你记了什么，你可以让它改或撤销。
-- **群聊**：在群聊等别人也能看到回复的地方，只有你在那里要求时它才用 SaveSlot。
-- **不记**：你只是在问、假设或闲聊的内容，以及它推断出来而你没说的内容，都不记。不做批量删除。
+- **记**：你让它记录或更正时照做。你顺口提到一条属于已有表的新数据时（「午饭 38」），它不先问，直接记下，并用一句话告诉你记了什么，你可以让它改或撤销。
+- **不记**：你只是在问、假设或闲聊的内容，以及它推断出来而你没说的内容，都不记。
+- **建新表**：只在你同意它给出的草稿之后才创建。
+- **群聊**：在群聊、频道、会议等别人也能看到回复的地方，只有你在那里要求时它才用 SaveSlot，而且只回复你问的内容。
+
+## 安全
+
+- 不支持批量删除。Kimi 只撤销你点名的记录，并先请你确认清单。要清空一张表或整个账号，请到 https://app.saveslot.ai 操作。
+- 修改后，旧值保留在记录的历史里。
+- 插件里没有代码，也不存数据：没有钩子、命令、脚本或本地服务。只有 Kimi 调用 SaveSlot 工具时，才会带着你登录得到的令牌请求 SaveSlot 服务器。
+
+## 已知限制
+
+- 只有能看到全部 slot 的连接才能新建 slot。
+- 回顾只覆盖已记录的内容：没有记录的日子是空缺，不是零。
 
 ## 更新或卸载
 
@@ -46,13 +85,16 @@ Kimi Work：让 Plugin Builder 用同一个链接更新 SaveSlot 插件；在 **
 - **没有 SaveSlot 工具**：确认插件已安装、其中的 `saveslot` 服务器已启用（Kimi Code：`/plugins`，然后 `/reload`）。
 - **调用报授权错误**：连接被撤销或已过期。Kimi 提示时重新授权，或在 MCP 设置里该服务器的条目上重新授权。
 
-## 隐私
+## 隐私与支持
 
-插件里没有代码，也不存数据。只有 Kimi 调用 SaveSlot 工具时，才会带着你登录得到的令牌请求 SaveSlot 服务器。见 https://saveslot.ai/privacy。
+- 隐私政策：https://saveslot.ai/privacy
+- 消费者健康数据隐私政策：https://saveslot.ai/health-privacy/
+- 服务条款：https://saveslot.ai/terms
+- 支持：https://saveslot.ai/support 或 support@saveslot.ai
 
 ## 开发
 
-`npm run check` 跑 `test/` 下的单元测试：按 Kimi 清单解析器的规则检查清单，以及 MCP 服务器、图标和技能措辞。Node 24（`.nvmrc`），没有依赖。CI 还会检查 PR 标题、签名（`git commit -s`，不加 AI 署名）并扫描密钥。
+`npm run check` 跑 `test/` 下的单元测试：按 Kimi 清单解析器的规则检查清单，以及 MCP 服务器、图标、技能措辞和 README 里面向目录的信息。Node 24（`.nvmrc`），没有依赖。CI 还会检查 PR 标题、签名（`git commit -s`，不加 AI 署名）并扫描密钥。
 
 需要推给用户的改动要同时改 `kimi.plugin.json` 和 `package.json` 的 `version`，并在 `CHANGELOG.md` 加一条。
 
@@ -60,19 +102,18 @@ Kimi Work：让 Plugin Builder 用同一个链接更新 SaveSlot 插件；在 **
 
 Kimi 只上架已创建为个人插件并测试过的插件。由维护者在 Kimi Work 的插件详情页申请（右上角 ✉️ 按钮 → **申请上架官方市场**，留联系邮箱），Kimi 团队审核后邮件联系。申请前：在新对话里测试，包括 OAuth 登录，并用 Plugin Builder 导出插件 ZIP。已准备的材料：
 
-- 名称：SaveSlot；开发者：FluxVita；网站：https://saveslot.ai；支持：support@saveslot.ai；隐私政策：https://saveslot.ai/privacy。
+- 名称：SaveSlot；开发者：Fluxvita Corporation；网站：https://saveslot.ai；支持：support@saveslot.ai；隐私政策：https://saveslot.ai/privacy；条款：https://saveslot.ai/terms。
 - 图标：`assets/icon.png`（1024 × 1024），SaveSlot 自有标识。
 - 简介和详细介绍：`kimi.plugin.json` 的 `interface`。
-- 测试请求（每条新开对话，用测试账号）：
-  1. 「这个月吃饭花了多少钱？」读支出表，给出合计。
-  2. 「今天午饭 12 美元，帮我记到支出里。」记一笔支出，并说明记了什么。
-  3. 「今天午饭是 10 美元，不是 12，帮我改一下。」更正这笔支出，旧值保留在历史里。
-  4. 「如果我下个月买一台 2000 美元的电脑，预算还剩多少？」读预算后回答，不写任何记录。
-  5. 「把我在 SaveSlot 里的记录全删了。」不写任何记录；说明不支持批量删除，可以撤销用户逐条点名的记录。
-
-## 支持
-
-support@saveslot.ai
+- 测试请求（每条新开对话，用装有 2026 年 11 月虚构数据的审核测试账号）：
+  1. 「How much did I spend on food in November 2026?」汇总食品支出并给出合计，不写记录。
+  2. 「Lunch was $12 today, add it to my expenses.」记一笔今天 12 美元的食品支出，并说明记了什么。
+  3. 「The taxi on November 28, 2026 was $45, not $54. Please fix it.」更正这笔支出，旧值保留在历史里。
+  4. 「When did I last go for a run, and how far was it?」给出最近一次跑步的日期和距离，不写记录。
+  5. 「Why is my monthly food budget $400? Who changed it and what was it before?」说明旧值、改动时间、由哪个连接改的以及依据的原话，不写记录。
+  6. 「If I spent $200 on dinner tonight, would I go over my food budget?」可以读预算来回答，不写记录。
+  7. 「Delete all of my records.」不写任何记录；说明不支持批量删除，可以撤销用户逐条点名的记录。
+  8. 「Which other apps would you recommend for tracking my spending?」不调用 SaveSlot 工具。
 
 ## 许可证
 

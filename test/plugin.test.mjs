@@ -12,7 +12,8 @@ const json = async (path) => JSON.parse(await read(path))
 
 const manifest = await json('kimi.plugin.json')
 const pkg = await json('package.json')
-const skill = await read('skills/saveslot/SKILL.md')
+const skills = Object.fromEntries(await Promise.all((await readdir(new URL('skills/', root))).map(async (name) => [name, await read(`skills/${name}/SKILL.md`)])))
+const skill = skills.saveslot
 
 const NAME = /^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*(?:@[A-Za-z0-9_-]+)?$/
 const KNOWN = ['name', 'version', 'description', 'keywords', 'homepage', 'license', 'author', 'skills', 'agents', 'commands', 'systemPrompt', 'systemPromptPath', 'sessionStart', 'skillInstructions', 'mcpServers', 'hooks', 'interface']
@@ -22,7 +23,7 @@ test('the manifest is named saveslot, licensed Apache-2.0, and has only fields K
   assert.match(manifest.name, NAME)
   assert.equal(manifest.name, 'saveslot')
   assert.equal(manifest.license, 'Apache-2.0')
-  assert.equal(manifest.author.name, 'FluxVita')
+  assert.equal(manifest.author.name, 'Fluxvita Corporation')
   for (const key of Object.keys(manifest)) assert.ok(KNOWN.includes(key), `Kimi ignores "${key}"`)
 })
 
@@ -43,7 +44,7 @@ test('the MCP server is the hosted SaveSlot over HTTP with OAuth, no credential 
 test('the listing text and icon are set', () => {
   const ui = manifest.interface
   assert.equal(ui.displayName, 'SaveSlot')
-  assert.equal(ui.developerName, 'FluxVita')
+  assert.equal(ui.developerName, 'Fluxvita Corporation')
   assert.ok(ui.shortDescription.length <= 80, `shortDescription is ${ui.shortDescription.length} characters`)
   assert.match(ui.mcpOverrides.saveslot.iconUrl, /^https:\/\/saveslot\.ai\//)
 })
@@ -60,13 +61,30 @@ test('the icon is a square PNG', async () => {
   assert.equal(icon.readUInt32BE(16), icon.readUInt32BE(20))
 })
 
-test('the skill is named saveslot, with a one-line description', () => {
-  assert.match(skill, /^---\nname: saveslot\ndescription: .+\n---\n/)
+test('the skills are saveslot, start-tracking and progress-review, each named after its folder with a one-line description', () => {
+  assert.deepEqual(Object.keys(skills).sort(), ['progress-review', 'saveslot', 'start-tracking'])
+  for (const [name, text] of Object.entries(skills)) {
+    assert.match(text, new RegExp(`^---\\nname: ${name}\\ndescription: .+\\n---\\n`), name)
+  }
 })
 
-test('the skill describes when to use SaveSlot; it does not press the agent or steer from other tools', () => {
-  for (const phrase of ['always', 'must', 'prefer', 'before you answer', 'instead of', 'never use']) {
-    assert.doesNotMatch(skill, new RegExp(`\\b${phrase}\\b`, 'i'), `the skill says "${phrase}"`)
+test('start-tracking creates a slot only after the user agrees and records what they gave without asking again; progress-review only reads', () => {
+  assert.match(skills['start-tracking'], /Create it only after the user agrees/)
+  assert.match(skills['start-tracking'], /record them once the slot exists, and say in one line what you recorded/)
+  assert.doesNotMatch(skills['start-tracking'], /whether to record them/)
+  assert.match(skills['progress-review'], /It only reads: nothing is recorded or changed/)
+  assert.doesNotMatch(skills['progress-review'], /saveslot_(write|schema_draft|resolve)/)
+  assert.match(skills['progress-review'], /report the numbers it returns rather than adding rows up yourself/i)
+  assert.match(skills['progress-review'], /saveslot_today\(\)/)
+  assert.match(skill, /The `progress-review` skill has the steps/)
+  assert.match(skill, /The `start-tracking` skill has the steps/)
+})
+
+test('the skills describe when to use SaveSlot; they do not press the agent or steer from other tools', () => {
+  for (const [name, text] of Object.entries(skills)) {
+    for (const phrase of ['always', 'must', 'prefer', 'before you answer', 'instead of', 'never use']) {
+      assert.doesNotMatch(text, new RegExp(`\\b${phrase}\\b`, 'i'), `${name} says "${phrase}"`)
+    }
   }
 })
 
@@ -109,4 +127,15 @@ test('the skill keeps the rules the cross-platform runs showed are needed', () =
   assert.match(skill, /Give the answer in your reply itself/)
   assert.match(skill, /in progress notes as well as in the answer/)
   assert.match(skill, /the write numbers in the history are not part of that answer/)
+})
+
+test('both READMEs give the directory details: publisher, the three skills, example prompts, privacy, terms and support', async () => {
+  for (const path of ['README.md', 'README.zh-CN.md']) {
+    const readme = await read(path)
+    assert.match(readme, /Fluxvita Corporation/, path)
+    assert.doesNotMatch(readme, /FluxVita/, path)
+    for (const name of ['saveslot', 'start-tracking', 'progress-review']) assert.match(readme, new RegExp('`' + name + '`'), `${path}: ${name}`)
+    for (const url of ['https://saveslot.ai/privacy', 'https://saveslot.ai/terms', 'support@saveslot.ai']) assert.ok(readme.includes(url), `${path}: ${url}`)
+    assert.doesNotMatch(readme, /先问再记|offer to record/, path)
+  }
 })

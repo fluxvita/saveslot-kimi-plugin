@@ -1,10 +1,10 @@
 {
   "name": "saveslot-kimi-plugin",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Development scripts for the SaveSlot plugin for Kimi. The plugin itself is the files Kimi reads: kimi.plugin.json and skills/.",
   "license": "Apache-2.0",
-  "author": "FluxVita",
+  "author": "Fluxvita Corporation",
   "type": "module",
   "engines": {
     "node": ">=24.22.1"
