@@ -17,6 +17,9 @@ const skill = skills.saveslot
 
 // The publishing schema (https://statics.kimi.ai/catalog/schemas/kimi.plugin.schema.json) is stricter
 // than the parser: a lower-case name.
+// Kimi is a service in mainland China: the plugin is published by the Chinese company.
+const PUBLISHER = '北京维塔流动科技有限公司'
+
 const NAME = /^[a-z0-9][a-z0-9_-]{0,63}$/
 const KNOWN = ['$schema', 'dependencies', 'name', 'version', 'description', 'keywords', 'homepage', 'license', 'author', 'skills', 'agents', 'commands', 'systemPrompt', 'systemPromptPath', 'sessionStart', 'skillInstructions', 'mcpServers', 'hooks', 'interface']
 const HTTP_FIELDS = ['transport', 'url', 'headers', 'auth', 'bearerTokenEnvVar', 'enabled', 'deferred', 'startupTimeoutMs', 'toolTimeoutMs', 'enabledTools', 'disabledTools']
@@ -25,7 +28,7 @@ test('the manifest is named saveslot, licensed Apache-2.0, and has only fields K
   assert.match(manifest.name, NAME)
   assert.equal(manifest.name, 'saveslot')
   assert.equal(manifest.license, 'Apache-2.0')
-  assert.equal(manifest.author, 'Fluxvita Corporation <support@saveslot.ai>')
+  assert.equal(manifest.author, `${PUBLISHER} <support@saveslot.ai>`)
   assert.equal(manifest.$schema, 'https://statics.kimi.ai/catalog/schemas/kimi.plugin.schema.json')
   for (const key of Object.keys(manifest)) assert.ok(KNOWN.includes(key), `Kimi ignores "${key}"`)
 })
@@ -47,7 +50,7 @@ test('the MCP server is the hosted SaveSlot over HTTP with OAuth, no credential 
 test('the listing text and icon are set', () => {
   const ui = manifest.interface
   assert.equal(ui.displayName, 'SaveSlot')
-  assert.equal(ui.developerName, 'Fluxvita Corporation')
+  assert.equal(ui.developerName, PUBLISHER)
   assert.match(ui.mcpOverrides.saveslot.iconUrl, /^https:\/\/saveslot\.ai\//)
 })
 
@@ -170,7 +173,8 @@ test('the skill keeps the rules the cross-platform runs showed are needed', () =
 test('both READMEs give the directory details: publisher, the three skills, example prompts, privacy, terms and support', async () => {
   for (const path of ['README.md', 'README.zh-CN.md']) {
     const readme = await read(path)
-    assert.match(readme, /Fluxvita Corporation/, path)
+    assert.ok(readme.includes(PUBLISHER), path)
+    assert.doesNotMatch(readme, /Fluxvita Corporation/, path)
     assert.doesNotMatch(readme, /FluxVita/, path)
     for (const name of ['saveslot', 'start-tracking', 'progress-review']) assert.match(readme, new RegExp('`' + name + '`'), `${path}: ${name}`)
     for (const url of ['https://saveslot.ai/privacy', 'https://saveslot.ai/terms', 'support@saveslot.ai']) assert.ok(readme.includes(url), `${path}: ${url}`)

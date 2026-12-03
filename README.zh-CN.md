@@ -6,7 +6,7 @@ SaveSlot for Kimi 把 Kimi 接到用户的 [SaveSlot](https://saveslot.ai)：长
 
 用它查自己的数字和进度、基于自己的数据做回顾和计划、记下做过的事、开始记录新的东西，全部用平常的话说就行。
 
-这是 Fluxvita Corporation（SaveSlot 的运营方）做的社区插件，不是月之暗面（Moonshot AI）官方出品，也未经其背书。
+这是北京维塔流动科技有限公司发布的社区插件，不是月之暗面（Moonshot AI）官方出品，也未经其背书。
 
 ## 能做什么
 
@@ -102,7 +102,7 @@ Kimi Work：让 Plugin Builder 用同一个链接更新 SaveSlot 插件；在 **
 
 Kimi 只上架已创建为个人插件并测试过的插件。由维护者在 Kimi Work 的插件详情页申请（右上角 ✉️ 按钮 → **申请上架官方市场**，留联系邮箱），Kimi 团队审核后邮件联系。申请前：在新对话里测试，包括 OAuth 登录，并用 Plugin Builder 导出插件 ZIP。已准备的材料：
 
-- 名称：SaveSlot；开发者：Fluxvita Corporation；网站：https://saveslot.ai；支持：support@saveslot.ai；隐私政策：https://saveslot.ai/privacy；条款：https://saveslot.ai/terms。
+- 名称：SaveSlot；开发者：北京维塔流动科技有限公司；网站：https://saveslot.ai；支持：support@saveslot.ai；隐私政策：https://saveslot.ai/privacy；条款：https://saveslot.ai/terms。
 - 图标：`assets/icon.png`（1024 × 1024），SaveSlot 自有标识。
 - 标语、介绍、试用提问、分类和技能显示名：`kimi.plugin.json` 的 `interface`（英文）和 `locales/zh-CN.json`（中文）。
 - 表单：插件形态填 MCP + 技能（托管）；认证方式填 OAuth（支持动态注册，不需要 API Key）；上架地区国内和海外都选。表单会附带最近的 Work 对话，所以要用只有测试数据的账号，跑完下面的测试请求后马上申请。
