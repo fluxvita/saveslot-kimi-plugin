@@ -1,11 +1,11 @@
 {
   "name": "saveslot",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Connect Kimi to SaveSlot: the user's long-term record of spending, workouts, budgets, progress and anything else they track, shared by every agent they use.",
   "keywords": ["saveslot", "mcp", "personal-data", "memory", "tracking"],
   "homepage": "https://saveslot.ai",
   "license": "Apache-2.0",
-  "author": { "name": "FluxVita", "email": "support@saveslot.ai" },
+  "author": { "name": "Fluxvita Corporation", "email": "support@saveslot.ai" },
   "skills": "./skills/",
   "mcpServers": {
     "saveslot": {
@@ -16,8 +16,8 @@
   "interface": {
     "displayName": "SaveSlot",
     "shortDescription": "Your long-term records, shared by every agent you use",
-    "longDescription": "SaveSlot keeps the things you track over time (spending, budgets, workouts, measurements, tasks and more) in tables you choose, each value with its sources and history. Kimi reads them to answer questions about your own numbers and past, records or corrects what you ask it to, and sets up new tables after you agree. What you record from Kimi, any other connected agent can answer from.",
-    "developerName": "FluxVita",
+    "longDescription": "SaveSlot keeps the things you track over time (spending, budgets, workouts, measurements, tasks and more) in tables you choose, each value with its sources and history. Kimi reads them to answer questions about your own numbers and past, builds reviews and plans on them, records or corrects what you tell it, and sets up new tables after you agree. What you record from Kimi, any other connected agent can answer from.",
+    "developerName": "Fluxvita Corporation",
     "websiteURL": "https://saveslot.ai",
     "mcpOverrides": {
       "saveslot": {
