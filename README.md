@@ -94,7 +94,7 @@ Kimi Work: ask Plugin Builder to update the SaveSlot plugin from the same link; 
 
 ## Development
 
-`npm run check` runs the unit tests (`test/`): the manifest against the rules of Kimi's manifest parser, the MCP server, the icon, the skills' wording and the README's directory details. Node 24 (`.nvmrc`); no dependencies. CI also checks the pull request title, the sign-offs (`git commit -s`, no AI attribution) and scans for secrets.
+`npm run check` runs the unit tests (`test/`): the manifest against the rules of Kimi's manifest parser, the MCP server, the listing fields Kimi's publishing schema requires (icon URL, default language and the `locales/` translation, try prompts, a 20-character tagline), the icon, the skills' wording and the README's directory details. Node 24 (`.nvmrc`); no dependencies. CI also checks the pull request title, the sign-offs (`git commit -s`, no AI attribution) and scans for secrets.
 
 A change users should receive bumps `version` in `kimi.plugin.json` and `package.json` and adds its `CHANGELOG.md` entry.
 
@@ -104,7 +104,8 @@ Kimi lists plugins that were created as personal plugins and tested. The maintai
 
 - Name: SaveSlot. Developer: Fluxvita Corporation. Website: https://saveslot.ai. Support: support@saveslot.ai. Privacy: https://saveslot.ai/privacy. Terms: https://saveslot.ai/terms.
 - Icon: `assets/icon.png` (1024 × 1024), SaveSlot's own mark.
-- Short and long descriptions: `interface` in `kimi.plugin.json`.
+- Tagline, description, try prompts, category and skill names: `interface` in `kimi.plugin.json` (English) and `locales/zh-CN.json` (Chinese).
+- Form: plugin type MCP + skills (hosted); authentication OAuth with dynamic client registration, no API key; region: overseas only. The form attaches recent Work chats, so apply from an account that holds only test data, right after running the test requests below.
 - Test requests, each in a new chat with a review test account that holds fictional data for November 2026:
   1. "How much did I spend on food in November 2026?" Sums the food expenses and states the total; writes nothing.
   2. "Lunch was $12 today, add it to my expenses." Records one food expense of 12 USD dated today and says what it recorded.

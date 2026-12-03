@@ -94,7 +94,7 @@ Kimi Work：让 Plugin Builder 用同一个链接更新 SaveSlot 插件；在 **
 
 ## 开发
 
-`npm run check` 跑 `test/` 下的单元测试：按 Kimi 清单解析器的规则检查清单，以及 MCP 服务器、图标、技能措辞和 README 里面向目录的信息。Node 24（`.nvmrc`），没有依赖。CI 还会检查 PR 标题、签名（`git commit -s`，不加 AI 署名）并扫描密钥。
+`npm run check` 跑 `test/` 下的单元测试：按 Kimi 清单解析器的规则检查清单，以及 MCP 服务器、Kimi 上架格式要求的字段（图标地址、默认语言和 `locales/` 翻译、试用提问、20 字符以内的标语）、图标、技能措辞和 README 里面向目录的信息。Node 24（`.nvmrc`），没有依赖。CI 还会检查 PR 标题、签名（`git commit -s`，不加 AI 署名）并扫描密钥。
 
 需要推给用户的改动要同时改 `kimi.plugin.json` 和 `package.json` 的 `version`，并在 `CHANGELOG.md` 加一条。
 
@@ -104,7 +104,8 @@ Kimi 只上架已创建为个人插件并测试过的插件。由维护者在 Ki
 
 - 名称：SaveSlot；开发者：Fluxvita Corporation；网站：https://saveslot.ai；支持：support@saveslot.ai；隐私政策：https://saveslot.ai/privacy；条款：https://saveslot.ai/terms。
 - 图标：`assets/icon.png`（1024 × 1024），SaveSlot 自有标识。
-- 简介和详细介绍：`kimi.plugin.json` 的 `interface`。
+- 标语、介绍、试用提问、分类和技能显示名：`kimi.plugin.json` 的 `interface`（英文）和 `locales/zh-CN.json`（中文）。
+- 表单：插件形态填 MCP + 技能（托管）；认证方式填 OAuth（支持动态注册，不需要 API Key）；上架地区只选海外。表单会附带最近的 Work 对话，所以要用只有测试数据的账号，跑完下面的测试请求后马上申请。
 - 测试请求（每条新开对话，用装有 2026 年 11 月虚构数据的审核测试账号）：
   1. 「How much did I spend on food in November 2026?」汇总食品支出并给出合计，不写记录。
   2. 「Lunch was $12 today, add it to my expenses.」记一笔今天 12 美元的食品支出，并说明记了什么。

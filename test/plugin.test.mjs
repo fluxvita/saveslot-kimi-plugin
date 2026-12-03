@@ -15,15 +15,18 @@ const pkg = await json('package.json')
 const skills = Object.fromEntries(await Promise.all((await readdir(new URL('skills/', root))).map(async (name) => [name, await read(`skills/${name}/SKILL.md`)])))
 const skill = skills.saveslot
 
-const NAME = /^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*(?:@[A-Za-z0-9_-]+)?$/
-const KNOWN = ['name', 'version', 'description', 'keywords', 'homepage', 'license', 'author', 'skills', 'agents', 'commands', 'systemPrompt', 'systemPromptPath', 'sessionStart', 'skillInstructions', 'mcpServers', 'hooks', 'interface']
+// The publishing schema (https://statics.kimi.ai/catalog/schemas/kimi.plugin.schema.json) is stricter
+// than the parser: a lower-case name.
+const NAME = /^[a-z0-9][a-z0-9_-]{0,63}$/
+const KNOWN = ['$schema', 'dependencies', 'name', 'version', 'description', 'keywords', 'homepage', 'license', 'author', 'skills', 'agents', 'commands', 'systemPrompt', 'systemPromptPath', 'sessionStart', 'skillInstructions', 'mcpServers', 'hooks', 'interface']
 const HTTP_FIELDS = ['transport', 'url', 'headers', 'auth', 'bearerTokenEnvVar', 'enabled', 'deferred', 'startupTimeoutMs', 'toolTimeoutMs', 'enabledTools', 'disabledTools']
 
 test('the manifest is named saveslot, licensed Apache-2.0, and has only fields Kimi reads', () => {
   assert.match(manifest.name, NAME)
   assert.equal(manifest.name, 'saveslot')
   assert.equal(manifest.license, 'Apache-2.0')
-  assert.equal(manifest.author.name, 'Fluxvita Corporation')
+  assert.equal(manifest.author, 'Fluxvita Corporation <support@saveslot.ai>')
+  assert.equal(manifest.$schema, 'https://statics.kimi.ai/catalog/schemas/kimi.plugin.schema.json')
   for (const key of Object.keys(manifest)) assert.ok(KNOWN.includes(key), `Kimi ignores "${key}"`)
 })
 
@@ -45,8 +48,43 @@ test('the listing text and icon are set', () => {
   const ui = manifest.interface
   assert.equal(ui.displayName, 'SaveSlot')
   assert.equal(ui.developerName, 'Fluxvita Corporation')
-  assert.ok(ui.shortDescription.length <= 80, `shortDescription is ${ui.shortDescription.length} characters`)
   assert.match(ui.mcpOverrides.saveslot.iconUrl, /^https:\/\/saveslot\.ai\//)
+})
+
+// What the publishing schema marks as required or bounded: a public iconUrl, defaultLocale with a
+// complete translation in ./locales/, at least one try prompt (60 characters, no trailing
+// punctuation, no slash command), a 20-character tagline and a 500-character description.
+const listingTexts = (texts, where) => {
+  assert.ok([...texts.shortDescription].length <= 20, `${where}: shortDescription is ${[...texts.shortDescription].length} characters`)
+  assert.doesNotMatch(texts.shortDescription, /[.,;:!?。，；：！？]$/, where)
+  assert.ok([...texts.longDescription].length <= 500, `${where}: longDescription is too long`)
+  assert.ok(texts.tryPrompts.length >= 1, where)
+  for (const prompt of texts.tryPrompts) {
+    assert.ok([...prompt].length <= 60, `${where}: "${prompt}" is over 60 characters`)
+    assert.doesNotMatch(prompt, /[.,;:!?。，；：！？]$|^\//, `${where}: "${prompt}"`)
+  }
+}
+
+test('the listing has what Kimi requires for publishing', () => {
+  const ui = manifest.interface
+  assert.equal(ui.iconUrl, 'https://saveslot.ai/icon-512.png')
+  assert.equal(ui.defaultLocale, 'en-US')
+  assert.equal(ui.locales, './locales/')
+  assert.equal(ui.category, 'PRODUCTIVITY')
+  for (const color of Object.values(ui.brandColor)) assert.match(color, /^#[0-9a-fA-F]{6}$/)
+  listingTexts(ui, 'en-US')
+})
+
+test('locales/zh-CN.json translates every listing text, try prompt and override', async () => {
+  const ui = manifest.interface
+  const zh = await json('locales/zh-CN.json')
+  for (const key of ['displayName', 'shortDescription', 'longDescription', 'developerName', 'tryPrompts', 'mcpOverrides', 'skillOverrides']) assert.ok(zh[key], `zh-CN lacks ${key}`)
+  listingTexts(zh, 'zh-CN')
+  assert.equal(zh.tryPrompts.length, ui.tryPrompts.length)
+  assert.deepEqual(Object.keys(zh.mcpOverrides), Object.keys(manifest.mcpServers))
+  assert.deepEqual(Object.keys(ui.mcpOverrides), Object.keys(manifest.mcpServers))
+  assert.deepEqual(Object.keys(zh.skillOverrides).sort(), Object.keys(skills).sort())
+  assert.deepEqual(Object.keys(ui.skillOverrides).sort(), Object.keys(skills).sort())
 })
 
 test('one version in the manifest, package.json and CHANGELOG.md', async () => {
