@@ -88,6 +88,7 @@ Kimi Work: ask Plugin Builder to update the SaveSlot plugin from the same link; 
 ## Privacy and support
 
 - Privacy policy: https://saveslot.ai/privacy
+- Mainland China (service provided by 北京维塔流动科技有限公司): privacy policy https://saveslot.ai/cn/privacy/ , terms https://saveslot.ai/cn/terms/ (in Chinese)
 - Consumer Health Data Privacy Policy: https://saveslot.ai/health-privacy/
 - Terms: https://saveslot.ai/terms
 - Support: https://saveslot.ai/support or support@saveslot.ai
@@ -102,7 +103,7 @@ A change users should receive bumps `version` in `kimi.plugin.json` and `package
 
 Kimi lists plugins that were created as personal plugins and tested. The maintainers apply from the plugin's detail page in Kimi Work (the ✉️ button, then **Apply for official marketplace publication**, with a contact email); Kimi's team reviews it and replies by email. Before applying: test the plugin in new chats, including the OAuth sign-in, and export the plugin ZIP from Plugin Builder. Prepared material:
 
-- Name: SaveSlot. Developer: 北京维塔流动科技有限公司. Website: https://saveslot.ai. Support: support@saveslot.ai. Privacy: https://saveslot.ai/privacy. Terms: https://saveslot.ai/terms.
+- Name: SaveSlot. Developer: 北京维塔流动科技有限公司. Website: https://saveslot.ai. Support: support@saveslot.ai. Privacy and terms: https://saveslot.ai/privacy and https://saveslot.ai/terms for overseas; https://saveslot.ai/cn/privacy/ and https://saveslot.ai/cn/terms/ for mainland China.
 - Icon: `assets/icon.png` (1024 × 1024), SaveSlot's own mark.
 - Tagline, description, try prompts, category and skill names: `interface` in `kimi.plugin.json` (English) and `locales/zh-CN.json` (Chinese).
 - Form: plugin type MCP + skills (hosted); authentication OAuth with dynamic client registration, no API key; regions: mainland China and overseas. The form attaches recent Work chats, so apply from an account that holds only test data, right after running the test requests below.
