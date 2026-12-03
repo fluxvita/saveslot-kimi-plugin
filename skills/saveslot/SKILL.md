@@ -16,7 +16,7 @@ Any structured fact about the user's life or work that they would want to look u
 - money: expenses, income, budgets, subscriptions, bills, savings goals
 - body and health: workouts, weight and other measurements, meals, sleep, medication schedules
 - work and projects: tasks and their status, decisions, deadlines, project progress, clients, orders
-- home and family: schedules, school notices, chores, inventories, maintenance, purchases to make
+- home and family: schedules, chores, inventories, maintenance, purchases to make
 - anything else the user already has a table for (`saveslot_catalog` lists them)
 
 ## Reading

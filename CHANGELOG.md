@@ -2,7 +2,7 @@
 
 ## 0.4.1
 
-- The `start-tracking` skill gives rent and utilities as an example, not spending on children: the mainland privacy policy does not take personal information of children under 14, and Kimi lists the plugin in mainland China.
+- Nothing in the skills points to records about children, as the mainland privacy policy does not take personal information of children under 14 and Kimi lists the plugin in mainland China: the `start-tracking` example is rent and utilities instead of spending on children, and the `saveslot` skill's home category no longer lists school notices.
 
 ## 0.4.0
 
