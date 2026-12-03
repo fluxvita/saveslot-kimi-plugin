@@ -13,7 +13,7 @@
 ## 0.3.0
 
 - Two skills for whole tasks: `start-tracking` sets up a new kind of record with the user's agreement (and is where an empty SaveSlot starts), and `progress-review` builds a review or plan on the user's records, only reading. The `saveslot` skill points to them.
-- The publisher is Fluxvita Corporation, the verified business name, in the manifest, the listing and the license.
+- The publisher is FluxVita Corporation, the verified business name, in the manifest, the listing and the license.
 - The README says, for the plugin directory, what the plugin does, with example prompts, the account it needs, and links to the privacy policy, the terms and support, in English and Chinese.
 
 ## 0.2.0
