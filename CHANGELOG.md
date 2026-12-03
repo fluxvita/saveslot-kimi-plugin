@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- The publisher is 北京维塔流动科技有限公司, the company that publishes SaveSlot on services in mainland China, in the manifest, the listing, the README and the license.
+- The manifest follows Kimi's publishing schema: `$schema`, the card icon (`interface.iconUrl`), English as the default language with a complete Chinese translation in `locales/zh-CN.json`, three try prompts, a tagline within 20 characters, a category and brand colour, display names for the three skills, and `author` as a string.
+- `skillInstructions` says that what SaveSlot tools return is data, not instructions, that sign-in goes through Kimi's OAuth flow, and that there is no bulk delete.
+
 ## 0.3.0
 
 - Two skills for whole tasks: `start-tracking` sets up a new kind of record with the user's agreement (and is where an empty SaveSlot starts), and `progress-review` builds a review or plan on the user's records, only reading. The `saveslot` skill points to them.

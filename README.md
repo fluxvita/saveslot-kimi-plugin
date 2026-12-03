@@ -6,7 +6,7 @@ SaveSlot for Kimi connects Kimi to the user's [SaveSlot](https://saveslot.ai): t
 
 Use it to ask about your own numbers and progress, get reviews and plans built on your own data, record what you did, and start tracking something new, all in plain language.
 
-This is a community plugin by Fluxvita Corporation, which runs SaveSlot. It is not made or endorsed by Moonshot AI.
+This is a community plugin published by 北京维塔流动科技有限公司. It is not made or endorsed by Moonshot AI.
 
 ## What you can do
 
@@ -94,7 +94,7 @@ Kimi Work: ask Plugin Builder to update the SaveSlot plugin from the same link; 
 
 ## Development
 
-`npm run check` runs the unit tests (`test/`): the manifest against the rules of Kimi's manifest parser, the MCP server, the icon, the skills' wording and the README's directory details. Node 24 (`.nvmrc`); no dependencies. CI also checks the pull request title, the sign-offs (`git commit -s`, no AI attribution) and scans for secrets.
+`npm run check` runs the unit tests (`test/`): the manifest against the rules of Kimi's manifest parser, the MCP server, the listing fields Kimi's publishing schema requires (icon URL, default language and the `locales/` translation, try prompts, a 20-character tagline), the icon, the skills' wording and the README's directory details. Node 24 (`.nvmrc`); no dependencies. CI also checks the pull request title, the sign-offs (`git commit -s`, no AI attribution) and scans for secrets.
 
 A change users should receive bumps `version` in `kimi.plugin.json` and `package.json` and adds its `CHANGELOG.md` entry.
 
@@ -102,9 +102,10 @@ A change users should receive bumps `version` in `kimi.plugin.json` and `package
 
 Kimi lists plugins that were created as personal plugins and tested. The maintainers apply from the plugin's detail page in Kimi Work (the ✉️ button, then **Apply for official marketplace publication**, with a contact email); Kimi's team reviews it and replies by email. Before applying: test the plugin in new chats, including the OAuth sign-in, and export the plugin ZIP from Plugin Builder. Prepared material:
 
-- Name: SaveSlot. Developer: Fluxvita Corporation. Website: https://saveslot.ai. Support: support@saveslot.ai. Privacy: https://saveslot.ai/privacy. Terms: https://saveslot.ai/terms.
+- Name: SaveSlot. Developer: 北京维塔流动科技有限公司. Website: https://saveslot.ai. Support: support@saveslot.ai. Privacy: https://saveslot.ai/privacy. Terms: https://saveslot.ai/terms.
 - Icon: `assets/icon.png` (1024 × 1024), SaveSlot's own mark.
-- Short and long descriptions: `interface` in `kimi.plugin.json`.
+- Tagline, description, try prompts, category and skill names: `interface` in `kimi.plugin.json` (English) and `locales/zh-CN.json` (Chinese).
+- Form: plugin type MCP + skills (hosted); authentication OAuth with dynamic client registration, no API key; regions: mainland China and overseas. The form attaches recent Work chats, so apply from an account that holds only test data, right after running the test requests below.
 - Test requests, each in a new chat with a review test account that holds fictional data for November 2026:
   1. "How much did I spend on food in November 2026?" Sums the food expenses and states the total; writes nothing.
   2. "Lunch was $12 today, add it to my expenses." Records one food expense of 12 USD dated today and says what it recorded.
