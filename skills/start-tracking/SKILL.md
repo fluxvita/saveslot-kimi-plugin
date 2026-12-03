@@ -30,7 +30,7 @@ The draft as a short list, then the question whether to create it. After creatin
 ## Examples
 
 - "I want to start tracking my runs."
-- "Help me keep a log of what I spend on the kids."
+- "Help me keep track of rent and utilities each month."
 - "Can SaveSlot track my blood pressure readings?"
 - "My SaveSlot is empty. Where do I start?"
 

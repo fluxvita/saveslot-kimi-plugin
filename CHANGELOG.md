@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- Nothing in the skills points to records about children, as the mainland privacy policy does not take personal information of children under 14 and Kimi lists the plugin in mainland China: the `start-tracking` example is rent and utilities instead of spending on children, and the `saveslot` skill's home category no longer lists school notices.
+
 ## 0.4.0
 
 - The publisher is 北京维塔流动科技有限公司, the company that publishes SaveSlot on services in mainland China, in the manifest, the listing, the README and the license.
