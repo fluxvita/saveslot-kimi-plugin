@@ -178,6 +178,7 @@ test('both READMEs give the directory details: publisher, the three skills, exam
     assert.doesNotMatch(readme, /FluxVita/, path)
     for (const name of ['saveslot', 'start-tracking', 'progress-review']) assert.match(readme, new RegExp('`' + name + '`'), `${path}: ${name}`)
     for (const url of ['https://saveslot.ai/privacy', 'https://saveslot.ai/terms', 'support@saveslot.ai']) assert.ok(readme.includes(url), `${path}: ${url}`)
+    for (const url of ['https://saveslot.ai/cn/privacy/', 'https://saveslot.ai/cn/terms/']) assert.ok(readme.includes(url), `${path}: ${url}`)
     assert.doesNotMatch(readme, /先问再记|offer to record/, path)
   }
 })
