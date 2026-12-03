@@ -174,7 +174,7 @@ test('both READMEs give the directory details: publisher, the three skills, exam
   for (const path of ['README.md', 'README.zh-CN.md']) {
     const readme = await read(path)
     assert.ok(readme.includes(PUBLISHER), path)
-    assert.doesNotMatch(readme, /Fluxvita Corporation/, path)
+    assert.doesNotMatch(readme, /[Ff]luxvita\s+[Cc]orp/, path)
     assert.doesNotMatch(readme, /FluxVita/, path)
     for (const name of ['saveslot', 'start-tracking', 'progress-review']) assert.match(readme, new RegExp('`' + name + '`'), `${path}: ${name}`)
     for (const url of ['https://saveslot.ai/privacy', 'https://saveslot.ai/terms', 'support@saveslot.ai']) assert.ok(readme.includes(url), `${path}: ${url}`)
