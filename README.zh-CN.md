@@ -105,7 +105,7 @@ Kimi 只上架已创建为个人插件并测试过的插件。由维护者在 Ki
 - 名称：SaveSlot；开发者：Fluxvita Corporation；网站：https://saveslot.ai；支持：support@saveslot.ai；隐私政策：https://saveslot.ai/privacy；条款：https://saveslot.ai/terms。
 - 图标：`assets/icon.png`（1024 × 1024），SaveSlot 自有标识。
 - 标语、介绍、试用提问、分类和技能显示名：`kimi.plugin.json` 的 `interface`（英文）和 `locales/zh-CN.json`（中文）。
-- 表单：插件形态填 MCP + 技能（托管）；认证方式填 OAuth（支持动态注册，不需要 API Key）；上架地区只选海外。表单会附带最近的 Work 对话，所以要用只有测试数据的账号，跑完下面的测试请求后马上申请。
+- 表单：插件形态填 MCP + 技能（托管）；认证方式填 OAuth（支持动态注册，不需要 API Key）；上架地区国内和海外都选。表单会附带最近的 Work 对话，所以要用只有测试数据的账号，跑完下面的测试请求后马上申请。
 - 测试请求（每条新开对话，用装有 2026 年 11 月虚构数据的审核测试账号）：
   1. 「How much did I spend on food in November 2026?」汇总食品支出并给出合计，不写记录。
   2. 「Lunch was $12 today, add it to my expenses.」记一笔今天 12 美元的食品支出，并说明记了什么。
