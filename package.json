@@ -1,6 +1,6 @@
 {
   "name": "saveslot-kimi-plugin",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "private": true,
   "description": "Development scripts for the SaveSlot plugin for Kimi. The plugin itself is the files Kimi reads: kimi.plugin.json and skills/.",
   "license": "Apache-2.0",
