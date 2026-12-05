@@ -182,3 +182,7 @@ test('both READMEs give the directory details: publisher, the three skills, exam
     assert.doesNotMatch(readme, /先问再记|offer to record/, path)
   }
 })
+
+test('the skill records nothing about a child under 14', () => {
+  assert.match(skills.saveslot, /Nothing about a child under 14 is recorded either/)
+})
