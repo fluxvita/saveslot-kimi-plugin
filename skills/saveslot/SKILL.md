@@ -39,7 +39,7 @@ How to read so the answer is right:
 - **The user mentions a new fact that fits one of their tables** without asking you to record it ("lunch was 38 yuan", "did 5×5 squats at 80 kg"): record it without asking first, and end your reply with one short line saying what you recorded, so they can have it changed or undone. Ask first only when their words leave out something that decides the record (which meal, which account), or say two things that cannot both hold.
 - **The user wants to start tracking something new** that no table fits: draft a slot (tables, fields, units), show it, and create it only after they agree. The `start-tracking` skill has the steps.
 
-SaveSlot is not for general knowledge or for facts about other people or the world. Nothing is recorded when the user is only asking, supposing or chatting, and nothing they did not say: an inference stays out of their records.
+SaveSlot is not for general knowledge or for facts about other people or the world. Nothing is recorded when the user is only asking, supposing or chatting, and nothing they did not say: an inference stays out of their records. Nothing about a child under 14 is recorded either (their body, health, school or schedule): SaveSlot's service in mainland China does not take children's personal information, so say it is not kept here and do not write it.
 
 ## When others can see the conversation
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://statics.kimi.ai/catalog/schemas/kimi.plugin.schema.json",
   "name": "saveslot",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Connect Kimi to SaveSlot: the user's long-term record of spending, workouts, budgets, progress and anything else they track, shared by every agent they use.",
   "keywords": [
     "saveslot",

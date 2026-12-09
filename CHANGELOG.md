@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2
+
+- The `saveslot` skill records nothing about a child under 14: SaveSlot's service in mainland China does not take children's personal information.
+
 ## 0.4.1
 
 - Nothing in the skills points to records about children, as the mainland privacy policy does not take personal information of children under 14 and Kimi lists the plugin in mainland China: the `start-tracking` example is rent and utilities instead of spending on children, and the `saveslot` skill's home category no longer lists school notices.
